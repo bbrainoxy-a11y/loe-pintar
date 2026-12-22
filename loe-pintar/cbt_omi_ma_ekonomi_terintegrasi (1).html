@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOE pintar — CBT OMI MA Ekonomi Terintegrasi (30 Sesi &amp; 1.000 Soal)</title>
+  <meta name="description" content="Platform CBT OMI MA Ekonomi Terintegrasi: 30 soal per sesi, 30 paket Tryout Terintegrasi, Mode Marathon 1.000 soal (3-5 jam), generator dinamis 100x+ variasi, Arab/Al-Qur'an & Inggris, pembahasan super detail." />
+  <meta name="keywords" content="CBT OMI MA Ekonomi, 1000 soal ekonomi syariah, tryout 30 sesi, LOE pintar, olimpiade madrasah indonesia" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Share Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LOE pintar — CBT OMI MA Ekonomi Terintegrasi" />
+  <meta property="og:description" content="30 Soal/Sesi, 30 Sesi Tryout, dan Marathon 1.000 Soal (3-5 Jam) dengan pembahasan super detail di akhir sesi." />
+  <meta property="og:image" content="https://placehold.co/1200x630/064e3b/fbbf24?text=LOE+pintar+CBT+Ekonomi" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            arabic: ['"Amiri"', '"Noto Naskh Arabic"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    .arabic-box {
+      font-family: "Amiri", "Noto Naskh Arabic", serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 2.1;
+    }
+    .option-card {
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    /* Custom scrollbar for 1000-question navigator */
+    .nav-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .nav-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button type="button" onclick="goHome()" class="flex items-center gap-3 text-left group">
+        <img
+          src="watermarked_img_15483899566119127347.jpg"
+          alt="Logo LOE pintar"
+          onerror="this.onerror=null;this.src='https://placehold.co/80x80/064e3b/fbbf24?text=LP';"
+          class="w-10 h-10 rounded-xl object-cover shadow-sm border border-amber-500/40 group-hover:scale-105 transition"
+        />
+        <div>
+          <div class="text-sm sm:text-base font-extrabold leading-tight">LOE pintar • CBT Ekonomi</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">30 Sesi Tryout • 1.000 Soal Marathon</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="btnShare" onclick="shareApp()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Salin Link
+        </button>
+        <button type="button" onclick="toggleTheme()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Ganti Tema">
+          <span id="themeLabel">Mode Gelap</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 text-white dark:bg-emerald-600 px-4 py-3 text-sm font-medium shadow-xl"></div>
+
+  <!-- Custom Confirm Modal (No browser confirm/alert) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-2xl">
+      <h3 id="confirmTitle" class="text-lg font-extrabold">Selesaikan Sesi?</h3>
+      <p id="confirmBody" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+          Batal
+        </button>
+        <button type="button" id="confirmOkBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">
+          Ya, Lihat Hasil
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- LOBBY / BERANDA -->
+    <section id="lobbyView" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-slate-900 to-slate-950 text-white p-6 sm:p-8 shadow-lg">
+        <img
+          src="istockphoto-2022152397-612x612.jpg"
+          alt="Grafik analisis pasar dan pergerakan harga ekonomi"
+          onerror="this.onerror=null;this.src='https://placehold.co/1200x630/064e3b/ecfdf5?text=Analisis+Pasar+%26+Ekonomi';"
+          class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity"
+        />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/90 via-emerald-950/75 to-slate-950/60"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
+              Arab/Al-Qur'an • Bahasa Inggris • Ekonomi Terintegrasi • 100+ Variasi Dinamis
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Latihan CBT OMI MA Ekonomi Terintegrasi
+            </h1>
+            <p class="text-sm sm:text-base text-emerald-50/90 leading-relaxed">
+              Setiap sesi berisi <strong>30 soal lengkap</strong> (teks Arab/Al-Qur'an + istilah Inggris). Tersedia <strong>30 Sesi Tryout Terintegrasi</strong> serta <strong>Mode Marathon 1.000 Soal (3–5 Jam)</strong>. Soal &amp; angka otomatis berubah setiap dibuka kembali.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 sm:min-w-[280px]">
+            <div class="rounded-2xl bg-slate-950/60 backdrop-blur p-4 border border-white/15">
+              <div class="text-xs text-emerald-100">Putaran Latihan</div>
+              <div id="statSessionCount" class="text-2xl font-extrabold mt-1">Ke-1</div>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 backdrop-blur p-4 border border-white/15">
+              <div class="text-xs text-emerald-100">Soal Unik Tercatat</div>
+              <div id="statSeenCount" class="text-2xl font-extrabold mt-1">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Bar -->
+        <div class="relative z-10 mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+            <label class="inline-flex items-center gap-2 font-medium cursor-pointer">
+              <input id="dynamicToggle" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-500" />
+              <span>Generator Variasi 100x+ Aktif</span>
+            </label>
+            <div class="inline-flex items-center gap-2">
+              <span class="text-emerald-100">Mode Kunci:</span>
+              <select id="modeSelect" class="rounded-xl bg-slate-900/90 border border-white/20 px-3 py-1.5 text-xs sm:text-sm font-semibold text-white">
+                <option value="exam" selected>Tampilkan Setelah Selesai Semua</option>
+                <option value="instant">Umpan Balik Instan (Langsung)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" onclick="resetHistory()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-semibold transition">
+            Reset Riwayat &amp; Acak Ulang
+          </button>
+        </div>
+      </div>
+
+      <!-- Marathon 1000 Soal Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-amber-500/15 via-emerald-500/10 to-sky-500/15 border border-amber-400/40 dark:border-amber-500/30 p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+            Mode Khusus • Marathon 1.000 Soal
+          </div>
+          <h2 class="text-xl font-extrabold">Simulasi Akbar 1.000 Soal (3–5 Jam)</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            Soal digenerate secara dinamis dengan kombinasi angka, narasi Inggris, istilah Arab, dan dalil Al-Qur'an berbeda setiap kali kamu membuka sesi ini (mendukung 100+ kali pengulangan dengan soal terus berganti).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="marathonDuration" class="rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm font-semibold">
+            <option value="180">Durasi 3 Jam (180 mnt)</option>
+            <option value="240" selected>Durasi 4 Jam (240 mnt)</option>
+            <option value="300">Durasi 5 Jam (300 mnt)</option>
+          </select>
+          <button type="button" onclick="startMarathon1000()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm transition">
+            Mulai 1.000 Soal
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Sesi Fokus (Masing-masing 30 Soal) -->
+      <div>
+        <h2 class="text-lg font-extrabold mb-3">Sesi Fokus Per Bidang (30 Soal / Sesi)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Sesi Fokus 1</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold">30 Soal • 45 Mnt</span>
+              </div>
+              <h3 class="text-lg font-bold">Mikroekonomi &amp; Etika Pasar</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Elastisitas, <em>price ceiling</em>, <em>deadweight loss</em>, Arab, Inggris, &amp; ayat Al-Qur'an.</p>
+            </div>
+            <button type="button" onclick="startSession('micro')" class="mt-5 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+              Mulai 30 Soal Mikro
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Sesi Fokus 2</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold">30 Soal • 45 Mnt</span>
+              </div>
+              <h3 class="text-lg font-bold">Makroekonomi &amp; Kebijakan Publik</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Inflasi, BEP, fiskal-moneter, PDB, istilah Arab, Inggris, &amp; dalil kemaslahatan.</p>
+            </div>
+            <button type="button" onclick="startSession('macro')" class="mt-5 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+              Mulai 30 Soal Makro
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Sesi Fokus 3</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold">30 Soal • 50 Mnt</span>
+              </div>
+              <h3 class="text-lg font-bold">Akuntansi &amp; Keuangan Syariah</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Persamaan akuntansi, zakat perniagaan, akad <em>murabahah/mudharabah</em>, Arab &amp; Inggris.</p>
+            </div>
+            <button type="button" onclick="startSession('accounting')" class="mt-5 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+              Mulai 30 Soal Akuntansi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 30 Sesi Tryout Terintegrasi -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold">30 Sesi Tryout Terintegrasi (Lengkap)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Setiap sesi berisi <strong>30 soal campuran</strong> (Ekonomi + Bahasa Inggris + Bahasa Arab + Al-Qur'an). Pilih sesi 1 sampai 30:</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+            Total 30 × 30 = 900 Soal Tryout
+          </span>
+        </div>
+
+        <div id="tryoutGrid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-10 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- EXAM VIEW -->
+    <section id="examView" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
+        <div>
+          <div id="sessionTitle" class="font-extrabold text-base sm:text-lg">Sesi Latihan</div>
+          <div class="flex flex-wrap items-center gap-2 mt-1">
+            <span id="qNumberBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">Soal 1 / 30</span>
+            <span id="qCategoryBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Kategori</span>
+            <span id="qSeenBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-bold border">Status</span>
+            <span id="answeredCountBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300">Terjawab: 0 / 30</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono font-bold text-sm" id="timerDisplay">45:00</div>
+          <button type="button" onclick="promptFinishSession()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition">
+            Selesai &amp; Nilai
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Question Card -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5 shadow-sm">
+            <!-- Arabic / Qur'an Box -->
+            <div id="qArabicWrap" class="hidden rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60 p-4">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1">Kutipan Al-Qur'an / Bahasa Arab</div>
+              <div id="qArabic" class="arabic-box text-xl sm:text-2xl text-slate-900 dark:text-slate-100"></div>
+            </div>
+
+            <!-- English Context Badge -->
+            <div id="qEnglishWrap" class="hidden rounded-xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/60 px-4 py-3 text-xs sm:text-sm text-sky-950 dark:text-sky-100">
+              <span class="font-bold uppercase tracking-wider text-[10px] text-sky-700 dark:text-sky-300 mr-2">English Term:</span>
+              <span id="qEnglish" class="italic"></span>
+            </div>
+
+            <div id="qPrompt" class="text-base sm:text-lg font-medium leading-relaxed"></div>
+
+            <div id="optionsList" class="space-y-2.5"></div>
+
+            <!-- Instant Explanation Box (only in instant mode) -->
+            <div id="explanationBox" class="hidden rounded-2xl border p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span id="expVerdict" class="text-sm font-extrabold"></span>
+                <span id="expCorrectLetter" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-900/80"></span>
+              </div>
+              <p id="expSummary" class="text-sm leading-relaxed"></p>
+              <div class="rounded-xl bg-white/70 dark:bg-slate-950/50 p-3.5 space-y-1.5 text-xs sm:text-sm">
+                <div class="font-bold text-emerald-700 dark:text-emerald-400">Langkah Analisis / Perhitungan Super Detail</div>
+                <div id="expSteps" class="whitespace-pre-line leading-relaxed"></div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="rounded-xl bg-white/70 dark:bg-slate-950/50 p-3">
+                  <div class="font-bold mb-1">Konteks Keislaman &amp; Istilah 3 Bahasa</div>
+                  <div id="expContext" class="leading-relaxed text-slate-700 dark:text-slate-300"></div>
+                </div>
+                <div class="rounded-xl bg-white/70 dark:bg-slate-950/50 p-3">
+                  <div class="font-bold mb-1">Alasan Opsi Lain Salah</div>
+                  <div id="expDistractors" class="leading-relaxed text-slate-700 dark:text-slate-300"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                ← Sebelumnya
+              </button>
+              <button type="button" id="nextBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+                Soal Berikutnya →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigator (Supports 30 up to 1000 questions via paging) -->
+        <aside class="lg:col-span-4">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4 sticky top-24">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-sm">Navigasi Nomor Soal</div>
+              <div id="navRangeLabel" class="text-xs text-slate-500 font-semibold">1–50</div>
+            </div>
+
+            <div id="navPageControls" class="hidden flex items-center justify-between gap-2">
+              <button type="button" onclick="changeNavPage(-1)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold">Prev 50</button>
+              <span id="navPageInfo" class="text-xs font-semibold text-slate-500">Hal 1</span>
+              <button type="button" onclick="changeNavPage(1)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold">Next 50</button>
+            </div>
+
+            <div id="navigatorGrid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-80 overflow-y-auto nav-scroll pr-1"></div>
+
+            <div class="text-xs text-slate-500 dark:text-slate-400 space-y-1 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div>• Biru: Sudah dijawab (Mode Ujian)</div>
+              <div>• Hijau / Merah: Benar / Salah (Mode Instan)</div>
+              <div>• Abu-abu: Belum dijawab</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="resultView" class="hidden space-y-6">
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Hasil Akhir &amp; Pembahasan Super Detail</div>
+            <h2 id="resultTitle" class="text-2xl font-extrabold mt-1">Skor Kamu</h2>
+            <p id="resultSubtitle" class="text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
+          </div>
+          <div class="text-left sm:text-right">
+            <div id="resultScore" class="text-4xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
+            <div id="resultBreakdown" class="text-xs text-slate-500 mt-1">0 Benar • 0 Salah</div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button type="button" onclick="setReviewFilter('wrong')" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">
+            Fokus Soal Salah (Pembahasan Detail)
+          </button>
+          <button type="button" onclick="setReviewFilter('all')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 text-white text-sm font-semibold">
+            Tampilkan Semua Soal
+          </button>
+          <button type="button" onclick="goHome()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+            Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+
+      <!-- Pagination for Review List (fast even for 1000 questions) -->
+      <div id="reviewPagerTop" class="hidden flex items-center justify-between gap-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 text-xs sm:text-sm">
+        <button type="button" onclick="changeReviewPage(-1)" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold">← Sebelumnya</button>
+        <span id="reviewPageInfo" class="font-semibold text-slate-600 dark:text-slate-300">Menampilkan 1–20</span>
+        <button type="button" onclick="changeReviewPage(1)" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold">Berikutnya →</button>
+      </div>
+
+      <div id="reviewList" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY_SEEN = 'omi_cbt_seen_ids_v2';
+    const STORAGE_KEY_THEME = 'omi_cbt_theme_v2';
+    const STORAGE_KEY_RUNS = 'omi_cbt_run_counter_v2';
+
+    const ARABIC_BANK = [
+      { text: 'وَأَوْفُوا الْكَيْلَ وَالْمِيزَانَ بِالْقِسْطِ', ref: 'QS. Al-An\'am: 152 (keadilan takaran dan timbangan)' },
+      { text: 'وَلَا تَأْكُلُوا أَمْوَالَكُم بَيْنَكُم بِالْبَاطِلِ', ref: 'QS. Al-Baqarah: 188 (larangan transaksi batil)' },
+      { text: 'وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا', ref: 'QS. Al-Baqarah: 275 (jual beli halal, riba haram)' },
+      { text: 'وَآتُوا الزَّكَاةَ', ref: 'QS. Al-Baqarah: 43 (kewajiban zakat & redistribusi)' },
+      { text: 'وَيْلٌ لِّلْمُطَفِّفِينَ', ref: 'QS. Al-Mutaffifin: 1 (kecurangan pasar & informasi)' },
+      { text: 'يَا أَيُّهَا الَّذِينَ آمَنُوا أَوْفُوا بِالْعُقُودِ', ref: 'QS. Al-Ma\'idah: 1 (amanah & kepatuhan akad)' },
+      { text: 'الْغَرَرُ وَالْمَيْسِرُ', ref: 'Prinsip fiqh muamalah: larangan ketidakjelasan & spekulasi' },
+      { text: 'التَّضَخُّمُ وَالِاسْتِقْرَارُ', ref: 'Istilah Arab: inflasi dan stabilitas ekonomi' },
+      { text: 'الْمُضَارَبَةُ وَالْمُرَابَحَةُ', ref: 'Istilah Arab: bagi hasil dan jual beli margin' },
+      { text: 'بَيْتُ الْمَالِ وَالْمَصْلَحَةُ', ref: 'Istilah Arab: perbendaharaan publik & kemaslahatan' }
+    ];
+
+    const ENGLISH_TERMS = [
+      'price elasticity of demand (Ed)',
+      'deadweight loss (DWL)',
+      'opportunity cost',
+      'marginal revenue vs marginal cost',
+      'cost-push inflation',
+      'break-even point (BEP)',
+      'moral hazard & asymmetric information',
+      'fiscal multiplier',
+      'contribution margin',
+      'unearned revenue (accrual basis)'
+    ];
+
+    const BASE_BANK = [
+      {
+        id: 'base-mic-1',
+        session: 'micro',
+        category: 'Mikroekonomi & Al-Qur\'an',
+        arabic: 'وَأَوْفُوا الْكَيْلَ وَالْمِيزَانَ بِالْقِسْطِ',
+        english: 'Price ceiling, shortage, deadweight loss',
+        prompt: 'Ketika pemerintah menetapkan <em>price ceiling</em> di bawah harga ekuilibrium tanpa disertai subsidi atau penambahan pasokan, dampak ekonomi paling mungkin yang juga bertentangan dengan prinsip <em>al-qist</em> adalah...',
+        options: [
+          'Terjadi <em>shortage</em> (Q<sub>d</sub> &gt; Q<sub>s</sub>), antrean panjang, dan risiko munculnya pasar gelap (<em>black market</em>)',
+          'Terjadi <em>surplus</em> permanen yang menurunkan biaya peluang produsen ke nol',
+          'Keseimbangan baru tercipta tanpa <em>deadweight loss</em>',
+          'Kualitas barang otomatis meningkat karena margin produsen menyempit'
+        ],
+        correct: 0,
+        summary: 'Harga maksimum di bawah ekuilibrium menciptakan kelebihan permintaan (shortage) dan inefisiensi alokasi.',
+        steps: '1. Bandingkan P_ceiling dengan P_eq.\n2. Karena P_ceiling < P_eq, konsumen meminta lebih banyak (Qd naik) sementara produsen menawarkan lebih sedikit (Qs turun).\n3. Selisih Qd - Qs = shortage yang memicu pasar gelap dan deadweight loss.',
+        context: 'QS. Al-An\'am: 152 menegaskan keadilan timbangan/harga. Istilah Inggris: price ceiling, shortage, black market.',
+        distractors: 'Opsi B terbalik (surplus terjadi pada price floor di atas ekuilibrium). Opsi C salah karena intervensi harga menggeser pasar dari titik efisien. Opsi D tidak realistis.'
+      },
+      {
+        id: 'base-mic-2',
+        session: 'micro',
+        category: 'Struktur Pasar & Fiqh',
+        arabic: 'الْغَرَرُ وَالْمَيْسِرُ',
+        english: 'Asymmetric information & moral hazard',
+        prompt: 'Dalam transaksi kontrak keuangan, kondisi ketika salah satu pihak mengambil risiko lebih besar <em>setelah</em> akad ditandatangani karena menanggung dampak kerugian yang lebih kecil disebut...',
+        options: [
+          '<em>Moral hazard</em>',
+          '<em>Consumer surplus</em>',
+          '<em>Economies of scale</em>',
+          '<em>Cross-price elasticity</em>'
+        ],
+        correct: 0,
+        summary: 'Moral hazard muncul setelah kontrak berjalan akibat ketimpangan informasi dan insentif yang tidak selaras.',
+        steps: '1. Bedakan sebelum kontrak (adverse selection) vs sesudah kontrak (moral hazard).\n2. Solusi: transparansi, audit, dan pembagian risiko yang adil.',
+        context: 'Transparansi informasi menekan unsur gharar (ketidakjelasan) dalam muamalah.',
+        distractors: 'Consumer surplus adalah selisih kesediaan membayar dengan harga; economies of scale adalah efisiensi biaya jangka panjang.'
+      },
+      {
+        id: 'base-mac-1',
+        session: 'macro',
+        category: 'Makroekonomi & Bahasa Arab',
+        arabic: 'التَّضَخُّمُ وَالِاسْتِقْرَارُ',
+        english: 'Cost-push inflation & aggregate supply',
+        prompt: 'Jika suatu negara mengalami <em>cost-push inflation</em> akibat lonjakan biaya energi dan gangguan rantai pasok (<em>supply-chain bottleneck</em>), kombinasi kebijakan yang paling tepat adalah...',
+        options: [
+          'Memperbaiki efisiensi distribusi/logistik (sisi penawaran) sambil menjaga ekspektasi inflasi tetap terkendali',
+          'Menaikkan pajak penjualan barang kebutuhan pokok secara serentak',
+          'Menambah jumlah uang beredar secara agresif tanpa batas',
+          'Menghapus seluruh indikator stabilitas harga dari kebijakan publik'
+        ],
+        correct: 0,
+        summary: 'Inflasi dorongan biaya berasal dari pergeseran kurva AS ke kiri, sehingga perlu intervensi supply-side.',
+        steps: '1. Guncangan biaya menaikkan harga sekaligus menekan output.\n2. Perbaikan logistik menggeser kembali AS ke kanan.\n3. Koordinasi moneter menjaga ekspektasi inflasi.',
+        context: 'Istilah Arab: التضخم (inflasi), الاستقرار (stabilitas). Istilah Inggris: cost-push inflation.',
+        distractors: 'Menaikkan pajak konsumsi menambah biaya; menambah uang beredar agresif justru memperparah inflasi permintaan.'
+      },
+      {
+        id: 'base-acc-1',
+        session: 'accounting',
+        category: 'Akuntansi & Keuangan Syariah',
+        arabic: 'الْمُضَارَبَةُ وَالْمُرَابَحَةُ',
+        english: 'Cost-plus financing vs profit-sharing',
+        prompt: 'Perbedaan fundamental antara akad <em>murabahah</em> dan <em>mudharabah</em> dalam akuntansi keuangan syariah adalah...',
+        options: [
+          '<em>Murabahah</em> berbasis jual beli dengan margin disepakati; <em>mudharabah</em> berbasis bagi hasil (<em>profit-sharing</em>)',
+          '<em>Murabahah</em> menggunakan bunga majemuk; <em>mudharabah</em> adalah dana hibah',
+          '<em>Mudharabah</em> mewajibkan pengelola menanggung seluruh kerugian modal meski tidak lalai',
+          'Keduanya tidak memerlukan kejelasan akad di awal transaksi'
+        ],
+        correct: 0,
+        summary: 'Murabahah adalah transaksi jual beli (cost-plus), sedangkan mudharabah adalah kemitraan modal dan keahlian.',
+        steps: '1. Murabahah: Harga jual = Harga perolehan + margin yang transparan.\n2. Mudharabah: Shahibul mal menyetor modal, mudharib mengelola; rugi finansial ditanggung pemilik modal kecuali karena kelalaian pengelola.',
+        context: 'QS. Al-Baqarah: 275 membedakan jual beli yang halal dengan riba.',
+        distractors: 'Lembaga syariah tidak memakai bunga majemuk; kejelasan akad wajib untuk menghindari gharar.'
+      }
+    ];
+
+    function randInt(min, max, step = 1) {
+      const n = Math.floor((max - min) / step);
+      return min + Math.floor(Math.random() * (n + 1)) * step;
+    }
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuestionWithShuffledOptions(raw) {
+      const indexed = raw.options.map((text, origIdx) => ({ text, isCorrect: origIdx === raw.correct }));
+      const shuffled = shuffleArray(indexed);
+      return {
+        ...raw,
+        options: shuffled.map(x => x.text),
+        correct: shuffled.findIndex(x => x.isCorrect),
+      };
+    }
+
+    // Parametric dynamic generator capable of producing thousands of unique questions
+    function generateOneDynamicQuestion(sessionFilter, seedNum) {
+      const types = sessionFilter === 'micro'
+        ? [0, 1, 2]
+        : sessionFilter === 'macro'
+          ? [3, 4]
+          : sessionFilter === 'accounting'
+            ? [5, 6]
+            : [0, 1, 2, 3, 4, 5, 6];
+
+      const t = pick(types);
+      const arab = pick(ARABIC_BANK);
+      const uid = `gen-${t}-${Date.now()}-${seedNum}-${randInt(100, 999)}`;
+
+      if (t === 0) {
+        // Elastisitas Harga Permintaan
+        const p1 = randInt(8, 30, 2) * 1000;
+        const pctP = pick([10, 20]);
+        const edAbs = pick([1.5, 2.0, 0.5]);
+        const pctQ = Math.round(edAbs * pctP);
+        const q1 = randInt(200, 1200, 50);
+        const p2 = Math.round(p1 * (1 + pctP / 100));
+        const q2 = Math.round(q1 * (1 - pctQ / 100));
+        const tr1 = p1 * q1;
+        const tr2 = p2 * q2;
+        const sifat = edAbs > 1 ? 'elastis' : 'inelastis';
+        const arahTR = tr2 >= tr1 ? 'naik' : 'turun';
+
+        return buildQuestionWithShuffledOptions({
+          id: uid,
+          session: 'micro',
+          category: 'Mikroekonomi • Hitungan',
+          arabic: arab.text,
+          english: 'Price Elasticity of Demand (Ed) & Total Revenue',
+          isDynamic: true,
+          prompt: `Koperasi madrasah menaikkan harga barang dari Rp${p1.toLocaleString('id-ID')} menjadi Rp${p2.toLocaleString('id-ID')} (+${pctP}%), sehingga jumlah diminta berubah dari ${q1} unit menjadi ${q2} unit (-${pctQ}%). Nilai <em>price elasticity of demand</em> dan arah penerimaan total (<em>total revenue</em>) adalah...`,
+          options: [
+            `Ed = -${edAbs.toFixed(1)} (${sifat}); TR ${arahTR} dari Rp${tr1.toLocaleString('id-ID')} ke Rp${tr2.toLocaleString('id-ID')}`,
+            `Ed = -${(1 / edAbs).toFixed(2)} (${edAbs > 1 ? 'inelastis' : 'elastis'}); TR ${arahTR === 'naik' ? 'turun' : 'naik'} dari Rp${tr1.toLocaleString('id-ID')} ke Rp${tr2.toLocaleString('id-ID')}`,
+            `Ed = -${edAbs.toFixed(1)} (${sifat}); TR tetap sebesar Rp${tr1.toLocaleString('id-ID')}`,
+            `Ed = 0 (inelastis sempurna); TR menjadi Rp${(tr1 * 2).toLocaleString('id-ID')}`
+          ],
+          correct: 0,
+          summary: `Karena |Ed| = ${edAbs.toFixed(1)} (${sifat}), perubahan harga +${pctP}% mengubah total penerimaan dari Rp${tr1.toLocaleString('id-ID')} menjadi Rp${tr2.toLocaleString('id-ID')} (${arahTR}).`,
+          steps: `1. %ΔP = +${pctP}%, %ΔQ = -${pctQ}%.\n2. Ed = %ΔQ / %ΔP = -${pctQ}% / +${pctP}% = -${edAbs.toFixed(1)} (${sifat}).\n3. TR1 = ${p1.toLocaleString('id-ID')} × ${q1} = Rp${tr1.toLocaleString('id-ID')}.\n4. TR2 = ${p2.toLocaleString('id-ID')} × ${q2} = Rp${tr2.toLocaleString('id-ID')}.\n5. Kesimpulan: TR ${arahTR} sebesar Rp${Math.abs(tr2 - tr1).toLocaleString('id-ID')}.`,
+          context: `Rujukan: ${arab.ref}. Penetapan harga yang adil perlu mempertimbangkan elastisitas daya beli masyarakat.`,
+          distractors: 'Opsi lain membalik rumus %ΔP/%ΔQ atau keliru menentukan arah perubahan Total Revenue (P × Q).'
+        });
+      }
+
+      if (t === 1) {
+        // Price Ceiling Shortage
+        const pEq = randInt(14, 32, 2) * 1000;
+        const pCeil = pEq - randInt(2, 6, 2) * 1000;
+        const qEq = randInt(300, 900, 50);
+        const shortage = randInt(80, 320, 20);
+        const qd = qEq + Math.round(shortage / 2);
+        const qs = qd - shortage;
+        return buildQuestionWithShuffledOptions({
+          id: uid,
+          session: 'micro',
+          category: 'Mikroekonomi • Kebijakan Harga',
+          arabic: arab.text,
+          english: 'Price Ceiling, Shortage & Market Disequilibrium',
+          isDynamic: true,
+          prompt: `Harga ekuilibrium beras adalah Rp${pEq.toLocaleString('id-ID')}/kg (${qEq} kg). Jika pemerintah menetapkan <em>price ceiling</em> Rp${pCeil.toLocaleString('id-ID')}/kg, tercatat Q<sub>d</sub> = ${qd} kg dan Q<sub>s</sub> = ${qs} kg. Dampak langsung pada pasar adalah...`,
+          options: [
+            `<em>Shortage</em> sebesar ${shortage} kg`,
+            `<em>Surplus</em> sebesar ${shortage} kg`,
+            `Ekuilibrium baru pada ${qd} kg`,
+            `Tidak terjadi selisih permintaan dan penawaran`
+          ],
+          correct: 0,
+          summary: `Batas harga di bawah ekuilibrium menyebabkan kelebihan permintaan (shortage) sebesar ${shortage} kg.`,
+          steps: `1. Cek posisi: P_ceiling (Rp${pCeil.toLocaleString('id-ID')}) < P_eq (Rp${pEq.toLocaleString('id-ID')}).\n2. Shortage = Q_d - Q_s = ${qd} - ${qs} = ${shortage} kg.\n3. Risiko lanjutan: antrean & black market.`,
+          context: `Rujukan: ${arab.ref}. Kebijakan pengendalian harga perlu dibarengi kesiapan pasokan.`,
+          distractors: 'Surplus hanya terjadi apabila harga minimum (price floor) ditetapkan di atas harga ekuilibrium.'
+        });
+      }
+
+      if (t === 2) {
+        // Opportunity Cost
+        const opsiA = randInt(15, 45, 5) * 100000;
+        const opsiB = opsiA + randInt(5, 25, 5) * 100000;
+        const opsiC = Math.max(500000, opsiA - 500000);
+        return buildQuestionWithShuffledOptions({
+          id: uid,
+          session: 'micro',
+          category: 'Mikroekonomi • Konsep',
+          arabic: arab.text,
+          english: 'Opportunity Cost & Trade-off',
+          isDynamic: true,
+          prompt: `Seorang wirausaha muda memiliki 3 pilihan proyek: Proyek A (laba Rp${opsiA.toLocaleString('id-ID')}), Proyek B (laba Rp${opsiB.toLocaleString('id-ID')}), dan Proyek C (laba Rp${opsiC.toLocaleString('id-ID')}). Jika ia memilih Proyek B, berapa <em>opportunity cost</em>-nya?`,
+          options: [
+            `Rp${opsiA.toLocaleString('id-ID')} (nilai alternatif terbaik yang dikorbankan)`,
+            `Rp${(opsiA + opsiC).toLocaleString('id-ID')} (jumlah seluruh proyek yang tidak dipilih)`,
+            `Rp${opsiB.toLocaleString('id-ID')} (laba proyek yang dipilih)`,
+            `Rp${opsiC.toLocaleString('id-ID')} (nilai alternatif terendah)`
+          ],
+          correct: 0,
+          summary: `Opportunity cost adalah nilai alternatif terbaik berikutnya yang dikorbankan, yaitu Proyek A sebesar Rp${opsiA.toLocaleString('id-ID')}.`,
+          steps: `1. Urutkan pilihan dari tertinggi: B (Rp${opsiB.toLocaleString('id-ID')}) > A (Rp${opsiA.toLocaleString('id-ID')}) > C (Rp${opsiC.toLocaleString('id-ID')}).\n2. Pilihan diambil: B.\n3. Alternatif terbaik yang dikorbankan: A = Rp${opsiA.toLocaleString('id-ID')}.`,
+          context: `Rujukan: ${arab.ref}. Pemilihan keputusan ekonomi dalam Islam mengutamakan efisiensi dan maslahat.`,
+          distractors: 'Biaya peluang tidak menjumlahkan seluruh opsi yang ditinggalkan, melainkan hanya satu opsi terbaik berikutnya.'
+        });
+      }
+
+      if (t === 3) {
+        // BEP Unit
+        const fc = randInt(2, 12, 1) * 1000000;
+        const price = randInt(30, 80, 5) * 1000;
+        const cm = pick([10000, 20000, 25000]);
+        const vc = price - cm;
+        const bep = Math.round(fc / cm);
+        const wrong1Raw = Math.round(fc / price);
+        const wrong1 = wrong1Raw === bep ? Math.max(10, bep - 50) : wrong1Raw;
+        return buildQuestionWithShuffledOptions({
+          id: uid,
+          session: 'macro',
+          category: 'Makroekonomi & Bisnis • Hitungan',
+          arabic: arab.text,
+          english: 'Break-Even Point (BEP) & Contribution Margin',
+          isDynamic: true,
+          prompt: `Unit usaha siswa memiliki biaya tetap (<em>fixed cost</em>) Rp${fc.toLocaleString('id-ID')}, harga jual Rp${price.toLocaleString('id-ID')}/unit, dan biaya variabel Rp${vc.toLocaleString('id-ID')}/unit. Berapa <em>break-even point</em> (BEP) dalam unit?`,
+          options: [
+            `${bep.toLocaleString('id-ID')} unit`,
+            `${wrong1.toLocaleString('id-ID')} unit`,
+            `${(bep + 100).toLocaleString('id-ID')} unit`,
+            `${(bep * 2).toLocaleString('id-ID')} unit`
+          ],
+          correct: 0,
+          summary: `Contribution margin per unit adalah Rp${cm.toLocaleString('id-ID')}, sehingga titik impas tercapai pada ${bep.toLocaleString('id-ID')} unit.`,
+          steps: `1. CM = P - VC = ${price.toLocaleString('id-ID')} - ${vc.toLocaleString('id-ID')} = Rp${cm.toLocaleString('id-ID')}.\n2. BEP (unit) = FC / CM = ${fc.toLocaleString('id-ID')} / ${cm.toLocaleString('id-ID')} = ${bep.toLocaleString('id-ID')} unit.`,
+          context: `Rujukan: ${arab.ref}. Istilah Inggris: fixed cost, variable cost, contribution margin.`,
+          distractors: 'Membagi FC langsung dengan harga jual mengabaikan biaya variabel per unit.'
+        });
+      }
+
+      if (t === 4) {
+        // Inflasi Riil / Daya Beli
+        const nomGrowth = randInt(5, 14, 1);
+        const inflasi = randInt(2, 6, 1);
+        const riil = nomGrowth - inflasi;
+        return buildQuestionWithShuffledOptions({
+          id: uid,
+          session: 'macro',
+          category: 'Makroekonomi • Inflasi',
+          arabic: arab.text,
+          english: 'Real vs Nominal Growth (Fisher Approximation)',
+          isDynamic: true,
+          prompt: `Jika PDB nominal tumbuh ${nomGrowth}% dalam setahun sementara tingkat inflasi (<em>التضخم</em>) tercatat ${inflasi}%, maka perkiraan pertumbuhan PDB riil adalah...`,
+          options: [
+            `${riil}%`,
+            `${nomGrowth + inflasi}%`,
+            `${inflasi}%`,
+            `${nomGrowth}%`
+          ],
+          correct: 0,
+          summary: `Perkiraan pertumbuhan riil diperoleh dengan mengurangkan tingkat inflasi dari pertumbuhan nominal: ${nomGrowth}% - ${inflasi}% = ${riil}%.`,
+          steps: `1. Rumus pendekatan: g_riil ≈ g_nominal - inflasi.\n2. g_riil ≈ ${nomGrowth}% - ${inflasi}% = ${riil}%.\n3. Ini mengukur kenaikan output barang/jasa sesungguhnya.`,
+          context: `Rujukan: ${arab.ref}. Mengukur kesejahteraan tidak cukup melihat angka nominal saja.`,
+          distractors: 'Menjumlahkan nominal dan inflasi akan menggandakan distorsi harga.'
+        });
+      }
+
+      if (t === 5) {
+        // Persamaan Dasar Akuntansi
+        const asetAwal = randInt(50, 200, 10) * 1000000;
+        const liabAwal = randInt(15, 45, 5) * 1000000;
+        const modalAwal = asetAwal - liabAwal;
+        const setor = randInt(5, 25, 5) * 1000000;
+        const modalAkhir = modalAwal + setor;
+        return buildQuestionWithShuffledOptions({
+          id: uid,
+          session: 'accounting',
+          category: 'Akuntansi Dasar • Hitungan',
+          arabic: arab.text,
+          english: 'Accounting Equation: Assets = Liabilities + Equity',
+          isDynamic: true,
+          prompt: `Suatu entitas memiliki Aset awal Rp${asetAwal.toLocaleString('id-ID')} dan Liabilitas Rp${liabAwal.toLocaleString('id-ID')}. Jika pemilik menyetor tambahan modal tunai Rp${setor.toLocaleString('id-ID')}, berapa Ekuitas (Modal) akhir?`,
+          options: [
+            `Rp${modalAkhir.toLocaleString('id-ID')}`,
+            `Rp${(modalAwal - setor).toLocaleString('id-ID')}`,
+            `Rp${asetAwal.toLocaleString('id-ID')}`,
+            `Rp${liabAwal.toLocaleString('id-ID')}`
+          ],
+          correct: 0,
+          summary: `Ekuitas awal Rp${modalAwal.toLocaleString('id-ID')} ditambah setoran modal Rp${setor.toLocaleString('id-ID')} menghasilkan Ekuitas akhir Rp${modalAkhir.toLocaleString('id-ID')}.`,
+          steps: `1. Ekuitas awal = Aset - Liabilitas = ${asetAwal.toLocaleString('id-ID')} - ${liabAwal.toLocaleString('id-ID')} = Rp${modalAwal.toLocaleString('id-ID')}.\n2. Setoran tunai menambah Kas (+${setor.toLocaleString('id-ID')}) dan Ekuitas (+${setor.toLocaleString('id-ID')}).\n3. Ekuitas akhir = Rp${modalAkhir.toLocaleString('id-ID')}.`,
+          context: `Rujukan: ${arab.ref}. Pencatatan jujur dan seimbang mencerminkan sifat amanah.`,
+          distractors: 'Setoran modal pemilik tidak mengurangi ekuitas dan tidak dicatat sebagai utang.'
+        });
+      }
+
+      // t === 6: Zakat Perniagaan 2.5%
+      const hartaBersih = randInt(100, 500, 20) * 1000000;
+      const zakat = hartaBersih * 0.025;
+      return buildQuestionWithShuffledOptions({
+        id: uid,
+        session: 'accounting',
+        category: 'Keuangan Syariah • Zakat',
+        arabic: 'وَآتُوا الزَّكَاةَ',
+        english: 'Islamic Wealth Redistribution & Trade Zakat (2.5%)',
+        isDynamic: true,
+        prompt: `Sebuah usaha dagang telah mencapai haul dan nisab dengan harta bersih wajib zakat Rp${hartaBersih.toLocaleString('id-ID')}. Berapa zakat perniagaan (2,5%) yang wajib ditunaikan?`,
+        options: [
+          `Rp${zakat.toLocaleString('id-ID')}`,
+          `Rp${(hartaBersih * 0.05).toLocaleString('id-ID')}`,
+          `Rp${(hartaBersih * 0.1).toLocaleString('id-ID')}`,
+          `Rp${(hartaBersih * 0.0025).toLocaleString('id-ID')}`
+        ],
+        correct: 0,
+        summary: `Zakat perniagaan sebesar 2,5% dari Rp${hartaBersih.toLocaleString('id-ID')} adalah Rp${zakat.toLocaleString('id-ID')}.`,
+        steps: `1. Tarif zakat perniagaan = 2,5% (0,025).\n2. Zakat = 0,025 × Rp${hartaBersih.toLocaleString('id-ID')} = Rp${zakat.toLocaleString('id-ID')}.`,
+        context: 'QS. Al-Baqarah: 43 menekankan kewajiban zakat sebagai instrumen keadilan distribusi.',
+        distractors: '5% atau 10% adalah tarif zakat pertanian tergantung sistem pengairan, sedangkan 0,25% salah letak koma desimal.'
+      });
+    }
+
+    function buildQuestionBatch(sessionKey, count, useDynamic) {
+      const result = [];
+      // Start with matching static questions from BASE_BANK
+      const staticPool = sessionKey === 'mixed' || sessionKey === 'marathon'
+        ? BASE_BANK
+        : BASE_BANK.filter(q => q.session === sessionKey);
+
+      staticPool.forEach(q => {
+        if (result.length < count) {
+          result.push(buildQuestionWithShuffledOptions({ ...q }));
+        }
+      });
+
+      // Fill up to exact requested count using dynamic generator
+      let i = 0;
+      if (useDynamic) {
+        while (result.length < count) {
+          const targetSession = (sessionKey === 'mixed' || sessionKey === 'marathon') ? 'mixed' : sessionKey;
+          result.push(generateOneDynamicQuestion(targetSession, i));
+          i += 1;
+        }
+      } else {
+        // If dynamic generator is unchecked, repeat only from static pool safely
+        while (result.length < count && staticPool.length > 0) {
+          const src = staticPool[i % staticPool.length];
+          result.push(buildQuestionWithShuffledOptions({ ...src, id: `${src.id}-rep-${i}` }));
+          i += 1;
+        }
+      }
+
+      return shuffleArray(result);
+    }
+
+    function getSeenSet() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY_SEEN) || '[]');
+        return new Set(Array.isArray(raw) ? raw : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function markSeen(ids) {
+      try {
+        const set = getSeenSet();
+        // Keep storage bounded to avoid quota limits when running 1000-question marathons
+        ids.slice(0, 60).forEach(id => set.add(id));
+        const arr = [...set].slice(-500);
+        localStorage.setItem(STORAGE_KEY_SEEN, JSON.stringify(arr));
+        updateLobbyStats();
+      } catch {}
+    }
+
+    function bumpRunCounter() {
+      try {
+        const cur = Number(localStorage.getItem(STORAGE_KEY_RUNS) || '0') + 1;
+        localStorage.setItem(STORAGE_KEY_RUNS, String(cur));
+        return cur;
+      } catch {
+        return 1;
+      }
+    }
+
+    function resetHistory() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_SEEN);
+        localStorage.removeItem(STORAGE_KEY_RUNS);
+      } catch {}
+      updateLobbyStats();
+      showToast('Riwayat & putaran direset. Soal akan terus diacak ulang.');
+    }
+
+    function updateLobbyStats() {
+      const seenEl = document.getElementById('statSeenCount');
+      if (seenEl) seenEl.textContent = String(getSeenSet().size);
+      const runEl = document.getElementById('statSessionCount');
+      if (runEl) {
+        const cur = Number(localStorage.getItem(STORAGE_KEY_RUNS) || '0') + 1;
+        runEl.textContent = `Ke-${cur}`;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function shareApp() {
+      const url = window.location.href;
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link aplikasi disalin ke clipboard.');
+      } catch {
+        showToast('Salin tautan dari address bar browser.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      try { localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light'); } catch {}
+      updateThemeLabel();
+    }
+
+    function updateThemeLabel() {
+      const el = document.getElementById('themeLabel');
+      if (el) el.textContent = document.documentElement.classList.contains('dark') ? 'Mode Terang' : 'Mode Gelap';
+    }
+
+    function renderTryoutGrid() {
+      const grid = document.getElementById('tryoutGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      for (let s = 1; s <= 30; s++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 py-2.5 px-2 text-center transition';
+        btn.innerHTML = `<div class="text-xs font-extrabold">Sesi ${s}</div><div class="text-[10px] opacity-80">30 Soal</div>`;
+        btn.onclick = () => startTryoutNumber(s);
+        grid.appendChild(btn);
+      }
+    }
+
+    const state = {
+      title: 'Sesi Latihan',
+      mode: 'exam',
+      questions: [],
+      answers: {},
+      currentIdx: 0,
+      secondsLeft: 2700,
+      timerId: null,
+      navPage: 0,
+      navPageSize: 50,
+      reviewFilter: 'wrong',
+      reviewPage: 0,
+      reviewPageSize: 20,
+      filteredReviewIndices: [],
+    };
+
+    function launchExam(title, questionCount, minutes, sessionKey) {
+      const useDynamic = document.getElementById('dynamicToggle')?.checked ?? true;
+      const mode = document.getElementById('modeSelect')?.value || 'exam';
+
+      const questions = buildQuestionBatch(sessionKey, questionCount, useDynamic);
+      bumpRunCounter();
+      markSeen(questions.map(q => q.id));
+
+      state.title = title;
+      state.mode = mode;
+      state.questions = questions;
+      state.answers = {};
+      state.currentIdx = 0;
+      state.secondsLeft = minutes * 60;
+      state.navPage = 0;
+
+      document.getElementById('sessionTitle').textContent = title;
+      document.getElementById('lobbyView').classList.add('hidden');
+      document.getElementById('resultView').classList.add('hidden');
+      document.getElementById('examView').classList.remove('hidden');
+
+      renderNavigator();
+      renderQuestion();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startSession(sessionKey) {
+      if (sessionKey === 'micro') {
+        launchExam('Sesi Fokus 1: Mikroekonomi & Etika Pasar (30 Soal)', 30, 45, 'micro');
+      } else if (sessionKey === 'macro') {
+        launchExam('Sesi Fokus 2: Makroekonomi & Kebijakan Publik (30 Soal)', 30, 45, 'macro');
+      } else {
+        launchExam('Sesi Fokus 3: Akuntansi & Keuangan Syariah (30 Soal)', 30, 50, 'accounting');
+      }
+    }
+
+    function startTryoutNumber(num) {
+      launchExam(`Tryout Terintegrasi — Sesi ${num} / 30 (30 Soal Lengkap)`, 30, 45, 'mixed');
+    }
+
+    function startMarathon1000() {
+      const mins = Number(document.getElementById('marathonDuration')?.value || 240);
+      launchExam(`Marathon Akbar 1.000 Soal (${Math.round(mins / 60)} Jam)`, 1000, mins, 'marathon');
+      showToast('1.000 soal unik berhasil disiapkan!');
+    }
+
+    function startTimer() {
+      clearInterval(state.timerId);
+      updateTimerText();
+      state.timerId = setInterval(() => {
+        state.secondsLeft -= 1;
+        updateTimerText();
+        if (state.secondsLeft <= 0) {
+          clearInterval(state.timerId);
+          finishSession();
+        }
+      }, 1000);
+    }
+
+    function updateTimerText() {
+      const total = Math.max(0, state.secondsLeft);
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      const el = document.getElementById('timerDisplay');
+      if (el) {
+        el.textContent = h > 0
+          ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+          : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+    }
+
+    function changeNavPage(delta) {
+      const maxPage = Math.max(0, Math.ceil(state.questions.length / state.navPageSize) - 1);
+      state.navPage = Math.min(maxPage, Math.max(0, state.navPage + delta));
+      renderNavigator();
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById('navigatorGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const total = state.questions.length;
+      const start = state.navPage * state.navPageSize;
+      const end = Math.min(total, start + state.navPageSize);
+
+      const pageControls = document.getElementById('navPageControls');
+      if (total > state.navPageSize) {
+        pageControls.classList.remove('hidden');
+        document.getElementById('navPageInfo').textContent = `Hal ${state.navPage + 1}/${Math.ceil(total / state.navPageSize)}`;
+      } else {
+        pageControls.classList.add('hidden');
+      }
+      document.getElementById('navRangeLabel').textContent = `${start + 1}–${end} / ${total}`;
+
+      for (let i = start; i < end; i++) {
+        const q = state.questions[i];
+        const chosen = state.answers[i];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = String(i + 1);
+
+        let cls = 'h-9 rounded-lg text-xs font-bold border transition ';
+        if (i === state.currentIdx) cls += 'ring-2 ring-emerald-500 border-emerald-600 ';
+        if (chosen === undefined) {
+          cls += 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+        } else if (state.mode === 'instant') {
+          cls += chosen === q.correct
+            ? 'bg-emerald-600 text-white border-emerald-600'
+            : 'bg-rose-600 text-white border-rose-600';
+        } else {
+          cls += 'bg-sky-600 text-white border-sky-600';
+        }
+
+        btn.className = cls;
+        btn.onclick = () => {
+          state.currentIdx = i;
+          renderNavigator();
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      }
+
+      const answeredCount = Object.keys(state.answers).length;
+      document.getElementById('answeredCountBadge').textContent = `Terjawab: ${answeredCount} / ${total}`;
+    }
+
+    function renderQuestion() {
+      const idx = state.currentIdx;
+      const total = state.questions.length;
+      const q = state.questions[idx];
+      if (!q) return;
+
+      // Sync navigator page with active question
+      const targetPage = Math.floor(idx / state.navPageSize);
+      if (targetPage !== state.navPage) {
+        state.navPage = targetPage;
+        renderNavigator();
+      }
+
+      document.getElementById('qNumberBadge').textContent = `Soal ${idx + 1} / ${total}`;
+      document.getElementById('qCategoryBadge').textContent = q.category;
+
+      const seenBadge = document.getElementById('qSeenBadge');
+      seenBadge.textContent = q.isDynamic ? 'Soal Dinamis (Acak)' : 'Bank Terintegrasi';
+      seenBadge.className = q.isDynamic
+        ? 'px-2.5 py-0.5 rounded-lg text-xs font-bold border bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950 dark:text-teal-300 dark:border-teal-800'
+        : 'px-2.5 py-0.5 rounded-lg text-xs font-bold border bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800';
+
+      const arabicWrap = document.getElementById('qArabicWrap');
+      if (q.arabic) {
+        arabicWrap.classList.remove('hidden');
+        document.getElementById('qArabic').textContent = q.arabic;
+      } else {
+        arabicWrap.classList.add('hidden');
+      }
+
+      const englishWrap = document.getElementById('qEnglishWrap');
+      if (q.english) {
+        englishWrap.classList.remove('hidden');
+        document.getElementById('qEnglish').textContent = q.english;
+      } else {
+        englishWrap.classList.add('hidden');
+      }
+
+      document.getElementById('qPrompt').innerHTML = q.prompt;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const chosen = state.answers[idx];
+      const optionsList = document.getElementById('optionsList');
+      optionsList.innerHTML = '';
+
+      q.options.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let cls = 'option-card w-full text-left p-4 rounded-xl border flex items-start gap-3 text-sm sm:text-base ';
+
+        if (chosen !== undefined && state.mode === 'instant') {
+          if (i === q.correct) {
+            cls += 'bg-emerald-50 border-emerald-500 text-emerald-950 dark:bg-emerald-950/60 dark:text-emerald-100';
+          } else if (i === chosen) {
+            cls += 'bg-rose-50 border-rose-500 text-rose-950 dark:bg-rose-950/60 dark:text-rose-100';
+          } else {
+            cls += 'border-slate-200 dark:border-slate-800 opacity-70';
+          }
+        } else if (i === chosen) {
+          cls += 'bg-sky-50 border-sky-500 dark:bg-sky-950/60';
+        } else {
+          cls += 'border-slate-200 dark:border-slate-800 hover:border-emerald-400';
+        }
+
+        btn.className = cls;
+        btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold text-xs flex items-center justify-center shrink-0">${letters[i]}</span><span class="leading-snug">${optText}</span>`;
+        btn.onclick = () => selectAnswer(i);
+        optionsList.appendChild(btn);
+      });
+
+      const expBox = document.getElementById('explanationBox');
+      if (chosen !== undefined && state.mode === 'instant') {
+        const isCorrect = chosen === q.correct;
+        expBox.classList.remove('hidden');
+        expBox.className = `rounded-2xl border p-4 sm:p-5 space-y-3 ${
+          isCorrect
+            ? 'bg-emerald-50/70 border-emerald-300 dark:bg-emerald-950/30 dark:border-emerald-800'
+            : 'bg-rose-50/70 border-rose-300 dark:bg-rose-950/30 dark:border-rose-800'
+        }`;
+        document.getElementById('expVerdict').textContent = isCorrect
+          ? 'Jawaban Tepat!'
+          : `Kurang Tepat — Kamu memilih ${letters[chosen]}`;
+        document.getElementById('expCorrectLetter').textContent = `Kunci: ${letters[q.correct]}`;
+        document.getElementById('expSummary').innerHTML = q.summary;
+        document.getElementById('expSteps').textContent = q.steps;
+        document.getElementById('expContext').innerHTML = q.context;
+        document.getElementById('expDistractors').innerHTML = q.distractors;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('nextBtn').textContent = idx === total - 1 ? 'Selesai & Lihat Pembahasan' : 'Soal Berikutnya →';
+    }
+
+    function selectAnswer(optIdx) {
+      state.answers[state.currentIdx] = optIdx;
+      renderNavigator();
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (state.currentIdx > 0) {
+        state.currentIdx -= 1;
+        renderNavigator();
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIdx < state.questions.length - 1) {
+        state.currentIdx += 1;
+        renderNavigator();
+        renderQuestion();
+      } else {
+        promptFinishSession();
+      }
+    }
+
+    function promptFinishSession() {
+      const total = state.questions.length;
+      const answered = Object.keys(state.answers).length;
+      const unanswered = total - answered;
+
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('confirmTitle').textContent = unanswered > 0 ? `Masih Ada ${unanswered} Soal Belum Dijawab` : 'Semua Soal Selesai Dikerjakan';
+      document.getElementById('confirmBody').textContent = unanswered > 0
+        ? `Kamu sudah menjawab ${answered} dari ${total} soal. Jika dilanjutkan sekarang, soal yang kosong akan dianggap salah dan pembahasan super detail akan ditampilkan.`
+        : `Kamu sudah menyelesaikan seluruh ${total} soal. Klik "Ya, Lihat Hasil" untuk melihat skor dan pembahasan super detail bagi soal yang salah.`;
+
+      document.getElementById('confirmOkBtn').onclick = () => {
+        closeConfirmModal();
+        finishSession();
+      };
+      modal.classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    function finishSession() {
+      clearInterval(state.timerId);
+      const total = state.questions.length;
+      let correct = 0;
+      state.questions.forEach((q, i) => {
+        if (state.answers[i] === q.correct) correct += 1;
+      });
+      const wrong = total - correct;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('examView').classList.add('hidden');
+      document.getElementById('resultView').classList.remove('hidden');
+
+      document.getElementById('resultTitle').textContent = state.title;
+      document.getElementById('resultSubtitle').textContent = wrong > 0
+        ? `Ditemukan ${wrong} soal salah/kosong. Pembahasan super detail ditampilkan di bawah agar kamu paham langkah benarnya.`
+        : 'Sempurna! Semua soal dijawab dengan benar.';
+      document.getElementById('resultScore').textContent = `${pct}%`;
+      document.getElementById('resultBreakdown').textContent = `${correct} Benar • ${wrong} Salah/Kosong dari ${total} Soal`;
+
+      setReviewFilter(wrong > 0 ? 'wrong' : 'all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setReviewFilter(filter) {
+      state.reviewFilter = filter;
+      state.reviewPage = 0;
+      state.filteredReviewIndices = [];
+      state.questions.forEach((q, i) => {
+        const isCorrect = state.answers[i] === q.correct;
+        if (filter === 'all' || !isCorrect) {
+          state.filteredReviewIndices.push(i);
+        }
+      });
+      renderReviewPage();
+    }
+
+    function changeReviewPage(delta) {
+      const maxPage = Math.max(0, Math.ceil(state.filteredReviewIndices.length / state.reviewPageSize) - 1);
+      state.reviewPage = Math.min(maxPage, Math.max(0, state.reviewPage + delta));
+      renderReviewPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReviewPage() {
+      const list = document.getElementById('reviewList');
+      const pager = document.getElementById('reviewPagerTop');
+      if (!list) return;
+      list.innerHTML = '';
+
+      const totalFiltered = state.filteredReviewIndices.length;
+      if (!totalFiltered) {
+        pager.classList.add('hidden');
+        list.innerHTML = '<div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 p-6 text-center font-semibold">Tidak ada soal salah pada sesi ini. Luar biasa!</div>';
+        return;
+      }
+
+      const start = state.reviewPage * state.reviewPageSize;
+      const end = Math.min(totalFiltered, start + state.reviewPageSize);
+      if (totalFiltered > state.reviewPageSize) {
+        pager.classList.remove('hidden');
+        document.getElementById('reviewPageInfo').textContent = `Menampilkan ${start + 1}–${end} dari ${totalFiltered} soal`;
+      } else {
+        pager.classList.add('hidden');
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      for (let k = start; k < end; k++) {
+        const i = state.filteredReviewIndices[k];
+        const q = state.questions[i];
+        const chosen = state.answers[i];
+        const isCorrect = chosen === q.correct;
+
+        const card = document.createElement('div');
+        card.className = `rounded-2xl bg-white dark:bg-slate-900 border p-5 sm:p-6 space-y-3 ${
+          isCorrect ? 'border-emerald-300 dark:border-emerald-800' : 'border-rose-300 dark:border-rose-800'
+        }`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase text-slate-500">Soal ${i + 1} • ${q.category}</span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${isCorrect ? 'Benar' : (chosen === undefined ? 'Tidak Dijawab' : 'Salah')}
+            </span>
+          </div>
+          ${q.arabic ? `<div class="arabic-box text-lg text-emerald-900 dark:text-emerald-200 bg-emerald-50/70 dark:bg-emerald-950/30 rounded-xl px-4 py-2">${q.arabic}</div>` : ''}
+          ${q.english ? `<div class="text-xs italic text-sky-700 dark:text-sky-300">English: ${q.english}</div>` : ''}
+          <div class="font-semibold text-sm sm:text-base leading-relaxed">${q.prompt}</div>
+          <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            Jawabanmu: <strong>${chosen !== undefined ? `${letters[chosen]}. ${q.options[chosen]}` : '-'}</strong><br/>
+            Kunci Benar: <strong class="text-emerald-700 dark:text-emerald-400">${letters[q.correct]}. ${q.options[q.correct]}</strong>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-4 space-y-2 text-xs sm:text-sm">
+            <div class="font-bold text-emerald-700 dark:text-emerald-400">Ringkasan Jawaban</div>
+            <div>${q.summary}</div>
+            <div class="font-bold text-emerald-700 dark:text-emerald-400 pt-1">Langkah Perhitungan / Analisis Detail</div>
+            <div class="whitespace-pre-line leading-relaxed">${q.steps}</div>
+            <div class="font-bold text-slate-700 dark:text-slate-300 pt-1">Konteks Keislaman &amp; Istilah</div>
+            <div class="text-slate-600 dark:text-slate-400">${q.context}</div>
+            <div class="font-bold text-rose-700 dark:text-rose-400 pt-1">Mengapa Opsi Lain Salah</div>
+            <div class="text-slate-600 dark:text-slate-400">${q.distractors}</div>
+          </div>
+        `;
+        list.appendChild(card);
+      }
+    }
+
+    function goHome() {
+      clearInterval(state.timerId);
+      document.getElementById('examView').classList.add('hidden');
+      document.getElementById('resultView').classList.add('hidden');
+      document.getElementById('lobbyView').classList.remove('hidden');
+      updateLobbyStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    (function init() {
+      try {
+        if (localStorage.getItem(STORAGE_KEY_THEME) === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {}
+
+      const confirmModal = document.getElementById('confirmModal');
+      if (confirmModal) {
+        confirmModal.addEventListener('click', (e) => {
+          if (e.target === confirmModal) closeConfirmModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeConfirmModal();
+      });
+
+      updateThemeLabel();
+      updateLobbyStats();
+      renderTryoutGrid();
+    })();
+  </script>
+</body>
+</html>
